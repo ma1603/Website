@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Ảnh 3D</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>html,body{margin:0;height:100%;background:transparent!important}#v{position:fixed;inset:0}.p3-hot{display:none}</style></head>
+<body><div id="v"></div>
+<script type="module">
+// Xuất ảnh: shot.html?v=all|box|cage|side&ex=1&lv=0..40&bg=k (Nền đen) | w (Nền trắng) | 1 (Nền xanh)
+import { init } from './product3d.js';
+const q = new URLSearchParams(location.search);
+const bg = q.get('bg'); document.body.style.background = bg === 't' ? 'transparent' : bg === 'k' ? '#040309' : bg === 'w' ? '#ffffff' : bg ? 'radial-gradient(80% 80% at 60% 40%,#1a2448,#0d1226)' : '#ffffff';
+init(document.getElementById('v'), { shot: true, hideDots: true, start: q.get('v') || 'all', color: q.get('c') || 'graphite', explode: q.get('ex') === '1', level: +(q.get('lv') || 0) });
+</script></body></html>

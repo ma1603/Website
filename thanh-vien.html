@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thành viên · Nhóm 08</title><link rel="icon" href="assets/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+body{--nen:#1f3d34;--nen2:#2f5a4c;--nhan:#f6d55c;--phu:#f49ac1}
+.tabs{position:sticky;top:0;z-index:40;padding-top:var(--hdh);pointer-events:none}
+.tabs .row{pointer-events:auto;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px 20px;background:rgba(11,11,8,.55);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.tab{border:1px solid rgba(249,255,215,.22);background:none;color:var(--tx);border-radius:99px;padding:9px 20px;font:500 .78rem var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;min-height:42px;transition:background .3s,color .3s}
+.tab:hover{background:rgba(249,255,215,.1)}.tab.on{color:#0b0b08;background:var(--nhan);border-color:var(--nhan)}
+#stage{transition:opacity .45s}#stage.fade{opacity:0}
+.sec{position:relative;overflow:hidden}
+.hero3{min-height:82vh;display:flex;align-items:flex-end;justify-content:center;background:var(--nen)}
+.big{position:relative;z-index:3;font:900 clamp(4.2rem,15vw,14rem)/.82 var(--sans);letter-spacing:-.06em;color:var(--nhan);padding:0 0 5vw;text-align:center;text-shadow:0 6px 0 rgba(0,0,0,.22)}
+.big small{display:block;font-size:.15em;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--tx);margin:0 0 1em}
+.sk{position:absolute;z-index:2;animation:spin var(--sp,16s) linear infinite;filter:drop-shadow(0 8px 12px rgba(0,0,0,.25))}.sk.b{animation:bob2 var(--sp,4s) ease-in-out infinite}.sk.w{animation:wig var(--sp,3s) ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes bob2{50%{transform:translateY(-14px) rotate(8deg)}}@keyframes wig{50%{transform:rotate(-12deg) scale(1.06)}}
+.about2{background:var(--nen);padding:80px 0}
+.about2 .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.pola{background:#f9ffd7;padding:14px 14px 58px;border-radius:6px;transform:rotate(-4deg);box-shadow:0 30px 60px rgba(0,0,0,.45);position:relative;max-width:420px;justify-self:center;width:100%}
+.pola .im{aspect-ratio:4/5;background:var(--nen2) center/cover;border-radius:2px;display:grid;place-items:center;color:var(--nhan);font:900 7rem var(--sans)}
+.pola span{position:absolute;bottom:16px;left:0;right:0;text-align:center;font:italic 500 1.4rem var(--disp);color:#1d1d14}
+.tape{position:absolute;top:-14px;left:50%;width:110px;height:30px;transform:translateX(-50%) rotate(3deg);background:color-mix(in srgb,var(--phu) 70%,white);opacity:.85}
+.card2{background:rgba(11,11,8,.5);border:1px solid rgba(249,255,215,.16);border-radius:26px;padding:34px clamp(22px,3vw,40px);backdrop-filter:blur(8px)}
+.mssv{font:900 clamp(2.2rem,5vw,4rem)/.9 var(--sans);letter-spacing:-.05em;color:var(--nhan);margin-bottom:10px}
+.card2 .em{color:var(--mu);margin-bottom:20px;word-break:break-all}
+.rw{display:grid;grid-template-columns:140px 1fr;gap:14px;padding:14px 0;border-top:1px solid rgba(249,255,215,.12)}
+.rw b{font:600 .74rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--phu);padding-top:3px}
+.rw p{margin:0}
+.chips{display:flex;gap:10px;flex-wrap:wrap}.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(249,255,215,.08);border:1px solid rgba(249,255,215,.15);border-radius:99px;padding:5px 14px 5px 6px;font-size:.92rem}
+.chip svg{width:30px;height:30px}
+.works{background:var(--nen2);padding:90px 0 110px}
+.works h2{position:relative;z-index:2;text-align:center;font:900 clamp(3rem,8vw,6rem)/.9 var(--sans);letter-spacing:-.06em;margin-bottom:14px}
+.qua{position:relative;z-index:2;display:flex;justify-content:center;margin-top:44px}
+.works .sub{position:relative;z-index:2;text-align:center;opacity:.9;margin-bottom:44px;font-weight:300}
+.wk{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.wc{background:rgba(11,11,8,.5);border:1px solid rgba(249,255,215,.16);border-radius:24px;padding:26px 24px;backdrop-filter:blur(6px);transition:transform .35s}
+.wc:hover{transform:translateY(-6px) rotate(-.6deg)}
+.wc .hd2{display:flex;align-items:center;gap:12px;margin-bottom:14px}.wc .hd2 svg{width:48px;height:48px;flex:none}
+.wc .n{font:900 .74rem var(--sans);letter-spacing:.18em;color:var(--nhan);display:block}
+.wc h3{font-size:1.15rem;margin:0}
+.wc ul{list-style:none;display:grid;gap:10px}
+.wc li{position:relative;padding-left:20px;font-size:.95rem;line-height:1.55}
+.wc li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--nhan)}
+@media (max-width:900px){.about2 .wrap{grid-template-columns:1fr}.wk{grid-template-columns:1fr}.rw{grid-template-columns:1fr;gap:4px}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+</style></head>
+<body data-page="tv">
+<nav class="tabs" aria-label="Chọn thành viên"><div class="row" id="tabs"></div></nav>
+<main id="stage"></main>
+<script src="assets/data.js"></script><script src="assets/site.js"></script>
+<script>
+{
+  const S = window.SITE, M = S.thanhVien;
+  const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  // Sticker Y2K: viền đen dày, màu tươi, có điểm sáng
+  const K = '#0b0b08', W = '#fff', sw = 'stroke="' + K + '" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"';
+  const ST = {
+    star: c => `<svg viewBox="0 0 100 100"><path d="M50 6l12 30 32 3-24 21 7 32-27-17-27 17 7-32L6 39l32-3z" fill="${c}" ${sw}/><path d="M40 40l6-12" stroke="${W}" stroke-width="6" stroke-linecap="round" opacity=".7"/></svg>`,
+    spark: c => `<svg viewBox="0 0 100 100"><path d="M50 4C54 34 66 46 96 50 66 54 54 66 50 96 46 66 34 54 4 50 34 46 46 34 50 4Z" fill="${c}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/></svg>`,
+    heart: c => `<svg viewBox="0 0 100 100"><path d="M50 88C14 62 6 44 14 28c8-16 30-16 36 2 6-18 28-18 36-2 8 16 0 34-36 60Z" fill="${c}" ${sw}/><circle cx="32" cy="34" r="6" fill="${W}" opacity=".8"/></svg>`,
+    planet: c => `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="54" rx="46" ry="14" fill="none" stroke="${K}" stroke-width="11" transform="rotate(-18 50 54)"/><circle cx="50" cy="50" r="26" fill="${c}" ${sw}/><ellipse cx="50" cy="54" rx="46" ry="14" fill="none" stroke="#f9ffd7" stroke-width="5" stroke-dasharray="70 200" transform="rotate(-18 50 54)"/></svg>`,
+    nhac: c => `<svg viewBox="0 0 100 100"><path d="M38 70V22l44-10v46" fill="none" stroke="${K}" stroke-width="12" stroke-linejoin="round"/><path d="M38 70V22l44-10v46" fill="none" stroke="${c}" stroke-width="5"/><circle cx="28" cy="72" r="14" fill="${c}" ${sw}/><circle cx="72" cy="60" r="14" fill="${c}" ${sw}/></svg>`,
+    film: c => `<svg viewBox="0 0 100 100"><rect x="10" y="36" width="80" height="52" rx="8" fill="${c}" ${sw}/><path d="M10 22l76-10 4 18-76 10z" fill="#f9ffd7" ${sw}/><path d="M26 19l10 13M46 16l10 13M66 14l10 13" stroke="${K}" stroke-width="6"/><path d="M42 52l18 10-18 10z" fill="#f9ffd7" ${sw}/></svg>`,
+    book: c => `<svg viewBox="0 0 100 100"><path d="M50 26C38 18 22 18 10 22v56c12-4 28-4 40 4 12-8 28-8 40-4V22c-12-4-28-4-40 4z" fill="${c}" ${sw}/><path d="M50 26v56M20 36c8-2 16-2 22 1M58 37c6-3 14-3 22-1" stroke="${K}" stroke-width="4"/></svg>`,
+    game: c => `<svg viewBox="0 0 100 100"><rect x="8" y="30" width="84" height="44" rx="22" fill="${c}" ${sw}/><path d="M28 44v16M20 52h16" stroke="${K}" stroke-width="6" stroke-linecap="round"/><circle cx="68" cy="46" r="5" fill="${K}"/><circle cx="76" cy="56" r="5" fill="${K}"/><path d="M24 36h10" stroke="${W}" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg>`,
+    crown: c => `<svg viewBox="0 0 100 100"><path d="M12 74l-4-46 24 18 18-30 18 30 24-18-4 46z" fill="${c}" ${sw}/><rect x="12" y="74" width="76" height="12" rx="4" fill="${c}" ${sw}/><circle cx="50" cy="56" r="7" fill="#f49ac1" stroke="${K}" stroke-width="4"/></svg>`,
+    vinyl: c => `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="${K}"/><circle cx="50" cy="50" r="34" fill="none" stroke="#3a3a3a" stroke-width="2"/><circle cx="50" cy="50" r="26" fill="none" stroke="#3a3a3a" stroke-width="2"/><circle cx="50" cy="50" r="15" fill="${c}"/><circle cx="50" cy="50" r="3" fill="${K}"/><path d="M24 30a34 34 0 0 1 16-12" stroke="${W}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/></svg>`,
+    cloud: c => `<svg viewBox="0 0 100 100"><path d="M26 76c-12 0-18-8-18-16s7-16 17-15c2-14 14-22 26-20 10 1 17 8 19 17 12-1 22 6 22 17 0 10-8 17-18 17z" fill="${c}" ${sw}/><circle cx="40" cy="58" r="4" fill="${K}"/><circle cx="60" cy="58" r="4" fill="${K}"/><path d="M44 66q6 5 12 0" stroke="${K}" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+    flower: c => `<svg viewBox="0 0 100 100">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="50" cy="26" rx="15" ry="20" fill="${c}" ${sw} transform="rotate(${a} 50 50)"/>`).join('')}<circle cx="50" cy="50" r="13" fill="#f6d55c" ${sw}/></svg>`,
+    rocket: c => `<svg viewBox="0 0 100 100"><path d="M50 6c18 12 24 32 18 56H32C26 38 32 18 50 6z" fill="${c}" ${sw}/><circle cx="50" cy="36" r="9" fill="#8fd3ff" stroke="${K}" stroke-width="5"/><path d="M32 52L18 70l16-2M68 52l14 18-16-2" fill="${c}" ${sw}/><path d="M40 64q10 26 20 0" fill="#ff8f3a" ${sw}/></svg>`,
+    bulb: c => `<svg viewBox="0 0 100 100"><path d="M50 8c-18 0-30 13-30 29 0 12 8 19 12 26v8h36v-8c4-7 12-14 12-26C80 21 68 8 50 8z" fill="${c}" ${sw}/><rect x="34" y="71" width="32" height="14" rx="4" fill="#cfd6e0" ${sw}/><path d="M42 50l8-14 8 14" stroke="${K}" stroke-width="4" fill="none"/><path d="M36 26q4-8 12-10" stroke="${W}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/></svg>`,
+    chip: c => `<svg viewBox="0 0 100 100"><path d="M30 14v12M50 14v12M70 14v12M30 74v12M50 74v12M70 74v12M14 30h12M14 50h12M14 70h12M74 30h12M74 50h12M74 70h12" stroke="${K}" stroke-width="6" stroke-linecap="round"/><rect x="24" y="24" width="52" height="52" rx="8" fill="${c}" ${sw}/><rect x="38" y="38" width="24" height="24" rx="4" fill="${K}"/></svg>`,
+    headphone: c => `<svg viewBox="0 0 100 100"><path d="M16 62V50a34 34 0 0 1 68 0v12" fill="none" stroke="${K}" stroke-width="12"/><path d="M16 62V50a34 34 0 0 1 68 0v12" fill="none" stroke="${c}" stroke-width="4"/><rect x="8" y="56" width="22" height="32" rx="9" fill="${c}" ${sw}/><rect x="70" y="56" width="22" height="32" rx="9" fill="${c}" ${sw}/></svg>`,
+    bolt: c => `<svg viewBox="0 0 100 100"><path d="M58 6L20 56h24l-8 38 40-52H52z" fill="${c}" ${sw}/></svg>`,
+    volley: c => `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#f9ffd7" ${sw}/><path d="M50 10c-6 18-4 34 8 46M14 36c18 0 34 6 42 20M24 82c8-16 20-26 34-26M90 52c-14 8-26 8-32 4" fill="none" stroke="${c}" stroke-width="7"/><circle cx="50" cy="50" r="40" fill="none" stroke="${K}" stroke-width="6"/></svg>`,
+    popcorn: c => `<svg viewBox="0 0 100 100"><circle cx="34" cy="30" r="12" fill="#fff4cf" ${sw}/><circle cx="54" cy="22" r="13" fill="#fff4cf" ${sw}/><circle cx="70" cy="32" r="11" fill="#fff4cf" ${sw}/><path d="M22 38h56l-8 54H30z" fill="${c}" ${sw}/><path d="M40 40l3 50M60 40l-3 50" stroke="#f9ffd7" stroke-width="6"/></svg>`,
+    mic: c => `<svg viewBox="0 0 100 100"><rect x="34" y="8" width="32" height="50" rx="16" fill="${c}" ${sw}/><path d="M22 46a28 28 0 0 0 56 0M50 74v16M34 90h32" fill="none" stroke="${K}" stroke-width="6" stroke-linecap="round"/><path d="M42 20v14" stroke="${W}" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg>`,
+    smile: c => `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="${c}" ${sw}/><ellipse cx="37" cy="42" rx="5" ry="8" fill="${K}"/><ellipse cx="63" cy="42" rx="5" ry="8" fill="${K}"/><path d="M30 60q20 22 40 0" stroke="${K}" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`,
+    hourglass: c => `<svg viewBox="0 0 100 100"><rect x="20" y="8" width="60" height="10" rx="4" fill="${K}"/><rect x="20" y="82" width="60" height="10" rx="4" fill="${K}"/><path d="M28 18h44c0 18-14 24-14 32s14 14 14 32H28c0-18 14-24 14-32S28 36 28 18z" fill="#f9ffd7" ${sw}/><path d="M36 74h28c-4-8-10-10-14-10s-10 2-14 10zM40 30h20c-2 6-6 10-10 10s-8-4-10-10z" fill="${c}"/></svg>`,
+    ear: c => `<svg viewBox="0 0 100 100"><path d="M30 40c0-18 12-30 26-30s26 12 26 30c0 16-12 20-16 30-3 10-6 20-18 20-10 0-14-8-14-14" fill="${c}" ${sw}/><path d="M44 40c0-8 6-12 12-12s12 6 10 14c-2 6-10 8-10 16" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M12 40q-6 10 0 20M22 34q-8 16 0 32" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`,
+    chat: c => `<svg viewBox="0 0 100 100"><path d="M14 18h72a6 6 0 0 1 6 6v38a6 6 0 0 1-6 6H44L24 86V68H14a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6z" fill="${c}" ${sw}/><circle cx="32" cy="43" r="5" fill="${K}"/><circle cx="50" cy="43" r="5" fill="${K}"/><circle cx="68" cy="43" r="5" fill="${K}"/></svg>`,
+    leaf: c => `<svg viewBox="0 0 100 100"><path d="M16 84C14 40 40 12 88 12c2 48-26 74-72 72z" fill="${c}" ${sw}/><path d="M18 82C40 60 56 44 76 26" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`
+  };
+  ST.phim = ST.film; ST.sach = ST.book; ST['cong-nghe'] = ST.chip; ST['bong-chuyen'] = ST.volley;
+  const NAME = { nhac: 'Nghe nhạc', phim: 'Xem phim', sach: 'Đọc sách', game: 'Chơi game', 'bong-chuyen': 'Bóng chuyền', 'cong-nghe': 'Công nghệ' };
+  const sticker = (k, c) => (ST[k] || ST.star)(c);
+  const bokeh = (c, id) => `<div class="aur" id="${id}" data-c="${[c.nhan, c.phu, c.nen2, c.nen2, '#0b0b08'].join(',')}"></div>`;
+  // vị trí sticker trang trí: x, y (%), cỡ, hiệu ứng
+  const POS = [[5, 12, 120, 'b', 5], [82, 10, 136, '', 18], [70, 40, 104, 'w', 3.4], [12, 46, 96, 'w', 2.8], [88, 60, 92, 'b', 4.6], [30, 8, 74, '', 12], [56, 16, 66, 'b', 3.8], [3, 74, 84, '', 14]];
+  const deco = (m, list, n) => m.sticker.slice(0, n).map((k, i) => { const [x, y, s, cl, sp] = list[i % list.length]; return `<div class="sk ${cl}" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;--sp:${sp}s">${sticker(k, i % 2 ? m.mau.phu : m.mau.nhan)}</div>`; }).join('');
+  const val = t => t ? esc(t) : '<span class="mu">Đang cập nhật.</span>';
+  function render(m) {
+    const c = m.mau, b = document.body.style;
+    b.setProperty('--nen', c.nen); b.setProperty('--nen2', c.nen2); b.setProperty('--nhan', c.nhan); b.setProperty('--phu', c.phu);
+    document.getElementById('stage').innerHTML = `
+    <section class="sec hero3">${bokeh(c, 'a1')}${deco(m, POS, 8)}<h1 class="big"><small>${esc(m.vaiTro)} · Nhóm 08</small>${esc(m.goi)}</h1></section>
+    <section class="sec about2">${bokeh(c, 'a2')}<div class="wrap">
+      <div class="pola"><div class="tape"></div><div class="im" style="${m.anh ? `background-image:url('assets/${esc(m.anh)}')` : ''}">${m.anh ? '' : esc(m.goi.split(' ').pop()[0])}</div><span>${esc(m.ten)}</span>
+        <div class="sk b" style="right:-30px;top:-34px;width:72px;height:72px">${sticker(m.sticker[0], c.nhan)}</div><div class="sk w" style="left:-28px;bottom:40px;width:58px;height:58px;--sp:3s">${sticker(m.sticker[2], c.phu)}</div><div class="sk" style="right:-18px;bottom:-16px;width:46px;height:46px">${sticker('spark', c.nhan)}</div></div>
+      <div class="card2"><div class="mssv">MSSV: ${esc(m.mssv)}</div><p class="em">${esc(m.email)}</p>
+        <div class="rw"><b>Về mình</b><p>${val(m.gioiThieu)}</p></div>
+        <div class="rw"><b>Thế mạnh</b><p>${val(m.theManh)}</p></div>
+        <div class="rw"><b>Học được qua đồ án</b><p>${val(m.hocDuoc)}</p></div>
+        <div class="rw"><b>Sở thích</b><div class="chips">${m.soThich.map(k => `<span class="chip">${sticker(k, c.nhan)}${NAME[k] || k}</span>`).join('')}</div></div></div></div></section>
+    <section class="sec works">${bokeh({ ...c, nen2: c.nen }, 'a3')}${deco({ ...m, sticker: m.sticker.slice(3) }, [[3, 6, 90, 'b', 4], [89, 8, 84, 'w', 3], [91, 80, 76, '', 15], [2, 84, 70, 'w', 3.6]], 4)}
+      <div class="wrap"><h2>My Works</h2><p class="sub">Những việc ${esc(m.goi)} đảm nhận trong đồ án.</p>
+      <div class="wk">${m.viec.map(([t, ds], i) => `<div class="wc"><div class="hd2">${sticker(m.sticker[(i + 1) % m.sticker.length], i % 2 ? c.phu : c.nhan)}<div><span class="n">0${i + 1}</span><h3>${esc(t)}</h3></div></div><ul>${ds.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
+      <div class="qua"><button class="btn solid" id="qua" title="${esc(M[(M.indexOf(m) + 1) % M.length].goi)}">Qua →</button></div></div></section>`;
+    document.querySelectorAll('#stage .aur').forEach(e => aur(e, e.dataset.c.split(','), 7));
+  }
+  const tabs = document.getElementById('tabs'), stage = document.getElementById('stage');
+  tabs.innerHTML = M.map((m, i) => `<button class="tab" data-i="${i}">${esc(m.goi)}</button>`).join('');
+  function show(i, anim = true) {
+    const go = () => { render(M[i]); stage.classList.remove('fade'); };
+    tabs.querySelectorAll('.tab').forEach((t, k) => t.classList.toggle('on', k === i));
+    history.replaceState(null, '', '#' + M[i].id);
+    if (anim) { stage.classList.add('fade'); setTimeout(() => { go(); scrollTo({ top: 0 }); }, 300); } else go();
+  }
+  stage.addEventListener('click', e => { if (e.target.closest('#qua')) show((M.findIndex(m => '#' + m.id === location.hash) + 1) % M.length); });
+  tabs.addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) show(+t.dataset.i); });
+  const start = M.findIndex(m => '#' + m.id === location.hash);
+  show(start < 0 ? 0 : start, false);
+}
+</script>
+</body></html>

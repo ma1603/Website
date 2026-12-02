@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hoạt động · Nhóm 08</title><link rel="icon" href="assets/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.lvh{padding:calc(var(--hdh) + 70px) 20px 20px;text-align:center}
+.lvh h1{font-size:clamp(2.8rem,6.4vw,5rem)}
+.lead{max-width:760px;margin:18px auto 0;font-weight:300;font-size:1.08rem;color:var(--tx);opacity:.92}
+/* Level map */
+.lvm{padding:40px 20px 120px}
+.map{position:relative;max-width:980px;margin:0 auto}
+.path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.lv{position:relative;display:grid;grid-template-columns:1fr 96px 1fr;align-items:center;min-height:170px;color:var(--tx)}
+.lv:hover{color:var(--tx)}
+.lv{animation:lvin .9s both}@keyframes lvin{from{opacity:0}}
+.lv .node{grid-column:2;grid-row:1;justify-self:center;position:relative;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffe6c7,#e0809f 55%,#7a2f5e);box-shadow:0 0 0 8px rgba(249,255,215,.08),0 0 40px rgba(224,128,159,.55),inset 0 -6px 14px rgba(0,0,0,.25);transition:transform .35s}
+.lv.l .node{transform:translateX(-70px)}.lv.r .node{transform:translateX(70px)}
+.lv:hover .node{scale:1.08}
+.lv .node b{font:600 1.7rem/1 var(--disp);color:#2a0f22}
+.lv .node i{position:absolute;right:-4px;top:-4px;width:26px;height:26px;border-radius:50%;background:#c9e265;color:#17170f;font:700 .8rem/26px var(--sans);text-align:center;font-style:normal;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.lv .lc{grid-row:1;display:flex;gap:16px;align-items:center;padding:14px;border-radius:20px;background:rgba(20,10,20,.42);border:1px solid rgba(249,255,215,.16);backdrop-filter:blur(10px);max-width:400px;transition:background .3s,border-color .3s}
+.lv:hover .lc{background:rgba(40,18,36,.6);border-color:rgba(243,201,154,.6)}
+.lv.l .lc{grid-column:3;margin-left:-20px}.lv.r .lc{grid-column:1;justify-self:end;margin-right:-20px}
+.lv .th{flex:none;width:92px;height:92px;border-radius:14px;overflow:hidden;background:#222}
+.lv .th img,.lv .th svg{width:100%;height:100%;object-fit:cover;object-position:top}
+.lv .tx{display:flex;flex-direction:column;gap:3px}
+.lv small{font:500 .78rem var(--sans);letter-spacing:.14em;color:#f3c99a}
+.lv strong{font:600 1.12rem/1.3 var(--sans)}
+.lv em{font-style:normal;font-size:.8rem;color:var(--mu)}
+.lv.end .node.fin{background:radial-gradient(circle at 35% 30%,#fff,#c9e265 60%,#5d7a2a);box-shadow:0 0 0 8px rgba(201,226,101,.1),0 0 50px rgba(201,226,101,.5)}
+.lv.end .node{transform:none}.lv.end .lc{grid-column:3;margin-left:-20px;border-style:dashed;background:rgba(20,20,10,.3)}
+.lv.end .node b{color:#17170f}
+@media (max-width:700px){.lv{grid-template-columns:72px 1fr;min-height:140px}.lv .node,.lv.l .node,.lv.r .node,.lv.end .node{grid-column:1;width:58px;height:58px;transform:translateX(var(--sx,0))}.lv.l .node{--sx:-6px}.lv.r .node{--sx:6px}.lv .node b{font-size:1.3rem}
+  .lv.l .lc,.lv.r .lc,.lv.end .lc{grid-column:2;justify-self:stretch;margin:0}.lv .th{width:70px;height:70px}}
+/* Chi tiết */
+.det{padding:calc(var(--hdh) + 80px) 0 100px}
+.det h1{font-size:clamp(2.6rem,6vw,4.6rem);text-align:center}.det>.wrap>.k{text-align:center;display:block;color:#f3c99a}
+.det .lead{text-align:center}
+.blk{margin-top:70px}
+.bt{text-align:center;font-size:clamp(1.9rem,3.6vw,2.8rem);margin-bottom:26px}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:80px}
+</style></head>
+<body data-page="hd">
+<main id="out"></main>
+<script src="assets/data.js"></script><script src="assets/site.js"></script>
+</body></html>

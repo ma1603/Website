@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sản phẩm · Nhóm 08</title><link rel="icon" href="assets/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+section.frame::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(75% 65% at 50% 50%,rgba(10,10,8,.05),rgba(10,10,8,.5));pointer-events:none}
+.frame h2{text-align:center;font-size:clamp(2.8rem,6vw,4.8rem)}
+.frame .sub{text-align:center;font-weight:300;opacity:.9;margin:-6px auto 40px;max-width:720px}
+/* 1 · Sản phẩm 3D chiếm trọn màn hình */
+.p3full{position:relative;height:100vh;min-height:620px;padding-top:var(--hdh);overflow:hidden;background:radial-gradient(70% 70% at 50% 55%,#173a4a,#0a1820 70%)}
+.p3full .aur{opacity:.55}
+.p3{position:absolute;left:0;right:0;bottom:0;top:var(--hdh);z-index:1;cursor:grab;transition:right .45s cubic-bezier(.2,.7,.2,1);touch-action:none}
+.p3 canvas{display:block}.p3-hot{position:absolute;inset:0;pointer-events:none}
+.p3-chip{position:absolute;transform:translate(-50%,calc(-100% - 14px));background:var(--tx);color:#0b0b08;font:600 .8rem var(--sans);padding:6px 12px;border-radius:99px;white-space:nowrap;display:none;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.p3-chip::after{content:"";position:absolute;left:50%;bottom:-12px;width:2px;height:12px;background:var(--tx);transform:translateX(-50%)}
+.ttl{position:absolute;z-index:3;top:calc(var(--hdh) + 22px);left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;width:min(48%,560px)}
+.ttl h1{font-size:clamp(1.9rem,3.6vw,3rem)}
+.ui{position:absolute;z-index:3;display:flex;gap:6px;flex-wrap:wrap;padding:6px;border-radius:99px;background:rgba(10,16,20,.55);border:1px solid rgba(249,255,215,.16);backdrop-filter:blur(12px)}
+.ui button{white-space:nowrap;border:0;background:none;color:var(--tx);border-radius:99px;padding:9px 16px;font:500 .78rem var(--sans);letter-spacing:.06em;cursor:pointer;min-height:40px}
+.ui button:hover{background:rgba(249,255,215,.1)}.ui button.on{background:var(--tx);color:#0b0b08}
+.views{left:50%;bottom:26px;transform:translateX(-50%)}
+.cols{left:26px;bottom:26px;align-items:center;padding:6px 14px 6px 8px}
+.cols button{width:30px;height:30px;min-height:0;padding:0;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
+.cols button.on{border-color:var(--tx);background:inherit}
+.cols span{font-size:.78rem;margin-left:6px;opacity:.9}
+.sim{position:absolute;z-index:3;left:26px;top:calc(var(--hdh) + 68px);width:318px;padding:12px 16px 12px;border-radius:20px;background:rgba(10,16,20,.62);border:1px solid rgba(249,255,215,.16);backdrop-filter:blur(14px);display:grid;gap:7px}
+.sim .r1{display:flex;align-items:center;gap:10px}
+.sim .r1 i{width:11px;height:11px;border-radius:50%;flex:none;background:currentColor;box-shadow:0 0 10px currentColor}
+.sim .r1 b{font:500 1.55rem/1 var(--disp)}.sim .r1 small{font-size:.72rem;color:var(--mu);margin-left:auto;letter-spacing:.04em}
+.sim input{-webkit-appearance:none;appearance:none;width:100%;height:7px;margin:4px 0 0;border-radius:99px;background:linear-gradient(90deg,#3ddc84 0 53.75%,#ffcc3d 53.75% 76.75%,#ff5a4f 76.75%);outline:none;cursor:pointer}
+.sim input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#f9ffd7;border:3px solid #0b0b08;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.sim input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#f9ffd7;border:3px solid #0b0b08}
+.sim .tk{position:relative;height:13px;font-size:.64rem;color:var(--mu)}.sim .tk span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.sim .st{font-size:.8rem;line-height:1.35}
+.ptg{position:absolute;z-index:4;right:26px;top:calc(var(--hdh) + 22px)}
+.drawer{position:absolute;z-index:4;top:var(--hdh);right:0;bottom:0;width:360px;max-width:92vw;background:rgba(8,14,18,.82);backdrop-filter:blur(16px);border-left:1px solid rgba(249,255,215,.14);transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.7,.2,1);overflow:auto;padding:22px 18px 40px}
+.open .drawer{transform:none}.open .ttl{opacity:0}.ttl{transition:opacity .4s}.open .p3{right:360px}.open .ptg{right:380px}
+.drawer h4{font:600 .7rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#7fd1c8;margin:18px 6px 8px}.drawer h4:first-of-type{margin-top:4px}
+.drawer .it{border-radius:14px;margin-bottom:4px}
+.drawer .it>button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:var(--tx);font:400 .92rem var(--sans);padding:10px;border-radius:12px;cursor:pointer;min-height:44px}
+.drawer .it>button i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:600;background:rgba(249,255,215,.1);flex:none}
+.drawer .it>button:hover{background:rgba(249,255,215,.07)}
+.drawer .it.on{background:rgba(127,209,200,.1)}.drawer .it.on>button i{background:#7fd1c8;color:#0b0b08}
+.drawer .inf{display:none;padding:2px 12px 14px 46px;font-size:.86rem;line-height:1.6}.drawer .it.on .inf{display:block}
+.drawer .inf p{margin-bottom:6px}.drawer .inf b{color:#7fd1c8;font-weight:600}
+@media (max-width:1200px){.views{left:auto;right:26px;transform:none}}
+@media (max-width:900px){.sim{left:16px;right:16px;width:auto;top:calc(var(--hdh) + 62px)}.cols{left:16px;bottom:16px}.views{left:auto;right:16px;bottom:16px;transform:none;max-width:calc(100% - 200px);overflow-x:auto;flex-wrap:nowrap}.open .p3{right:0}.open .ptg{right:26px}.ttl{display:none}}
+/* 2 · Hướng dẫn Sử dụng: trình chiếu */
+.hdsd{background:#0b2a24}
+.gd{position:relative;max-width:1180px;margin:0 auto;--sc:#d8f3e4}
+.stage{position:relative;height:min(66vh,600px);min-height:420px;border-radius:30px;overflow:hidden;border:1px solid rgba(249,255,215,.18);background:radial-gradient(120% 100% at 50% 0%,color-mix(in srgb,var(--sc) 38%,#0c2a26),#061513 78%);transition:background 1s;box-shadow:0 40px 80px rgba(0,0,0,.35)}
+.stage canvas{display:block}
+.bars{position:absolute;z-index:2;left:24px;right:24px;top:18px;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.bars i{height:3px;border-radius:99px;background:rgba(249,255,215,.18);overflow:hidden}.bars b{display:block;height:100%;width:0;background:var(--tx)}
+.cap{position:absolute;z-index:2;right:22px;bottom:22px;max-width:min(430px,calc(100% - 44px));padding:20px 22px;border-radius:22px;background:rgba(6,18,16,.62);border:1px solid rgba(249,255,215,.16);backdrop-filter:blur(14px)}
+.cap .no{font:500 2.6rem/1 var(--disp);color:var(--sc)}.cap h3{font-size:1.25rem;margin:6px 0 6px}.cap p{font-size:.95rem;font-weight:300;line-height:1.6;margin:0}
+.cap .ppm[hidden]{display:none}.cap .ppm{display:inline-flex;gap:8px;align-items:center;margin-top:10px;padding:5px 12px;border-radius:99px;background:rgba(249,255,215,.1);font-size:.82rem}.cap .ppm i{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.cap.sw{animation:capin .6s cubic-bezier(.2,.7,.2,1)}@keyframes capin{from{opacity:0;transform:translateY(12px)}}
+.gd .nv{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;border:1px solid rgba(249,255,215,.3);background:rgba(6,18,16,.5);backdrop-filter:blur(10px);color:var(--tx);font:300 1.5rem/1 var(--sans);cursor:pointer;transition:background .3s}
+.gd .nv:hover{background:rgba(249,255,215,.16)}.gd .nv.p{left:16px}.gd .nv.n{right:16px}
+.gtabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;max-width:1180px;margin:16px auto 0}
+.gtabs button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.14);cursor:pointer;text-align:left;font:500 .82rem/1.3 var(--sans);transition:transform .35s,box-shadow .35s;opacity:.78}
+.gtabs button b{font:500 1.4rem/1 var(--disp)}
+.gtabs button:hover{transform:translateY(-3px);opacity:1}.gtabs button.on{opacity:1;box-shadow:0 0 0 2px var(--tx),0 14px 30px rgba(0,0,0,.35)}
+@media (max-width:900px){.gtabs{grid-template-columns:repeat(3,1fr)}.cap{left:12px;right:12px;bottom:12px;max-width:none;padding:14px 16px}.cap .no{font-size:1.8rem}.gd .nv{top:auto;bottom:auto;top:44%}.stage{height:70vh}}
+/* 3 · Nguyên lý Hoạt động */
+.nl{background:#120f3a}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1180px;margin:0 auto}
+.fc{position:relative;display:flex;flex-direction:column;padding:16px 16px 24px;border-radius:26px;border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 24px 50px rgba(0,0,0,.25)}
+.fc:nth-child(1){--c:#4fd6a4;background:linear-gradient(165deg,rgba(47,191,143,.34),rgba(8,30,26,.6) 70%)}
+.fc:nth-child(2){--c:#a99cff;background:linear-gradient(165deg,rgba(124,106,240,.36),rgba(18,15,58,.6) 70%)}
+.fc:nth-child(3){--c:#ffcc3d;background:linear-gradient(165deg,rgba(255,170,60,.32),rgba(46,22,10,.6) 70%)}
+.fc:nth-child(4){--c:#f49ac1;background:linear-gradient(165deg,rgba(230,110,170,.34),rgba(46,12,34,.6) 70%)}
+.fc .viz{height:150px;border-radius:18px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.1);margin-bottom:16px;overflow:hidden}
+.fc .viz svg{width:100%;height:100%;display:block}
+.fc .no{font:500 2.2rem/1 var(--disp);color:var(--c);padding:0 8px}.fc h3{font-size:1.22rem;margin:6px 0 8px;padding:0 8px}.fc p{font-size:.9rem;font-weight:300;line-height:1.65;padding:0 8px}.fc p b{color:#fff}
+.fc:not(:last-child)::after{content:"";position:absolute;right:-14px;top:75px;z-index:2;width:10px;height:10px;border-top:2px solid var(--c);border-right:2px solid var(--c);transform:rotate(45deg)}
+@keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-70px);opacity:0}}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes sweep{0%,100%{transform:translateX(0)}50%{transform:translateX(150px)}}
+@keyframes wave{0%{opacity:0;transform:scale(.6)}40%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+@keyframes jit{0%,100%{transform:translateY(0)}50%{transform:translateY(var(--j))}}
+.viz .bub{animation:rise 3.2s linear infinite;transform-box:fill-box}
+.viz .bl{animation:blink 2.4s ease-in-out infinite}
+.viz .ndl{animation:sweep 6s ease-in-out infinite}
+.viz .wv{animation:wave 2.4s ease-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.viz .jd{animation:jit 2.2s ease-in-out infinite}
+.base3{max-width:1180px;margin:22px auto 0;padding:22px 26px;border-radius:22px;background:linear-gradient(100deg,rgba(47,191,143,.14),rgba(124,106,240,.16),rgba(255,170,60,.12),rgba(230,110,170,.14));border:1px solid rgba(255,255,255,.2);font-weight:300;line-height:1.8}
+.base3 b{font-weight:600;color:#fff}
+.tnbtn{display:flex;width:max-content;margin:20px auto 0}
+@media (max-width:1000px){.flow{grid-template-columns:1fr 1fr}.fc::after{display:none}}@media (max-width:560px){.flow{grid-template-columns:1fr}}
+/* 4 · Chống nước */
+.cn{background:#10202a}
+.cnw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:26px;max-width:1200px;margin:0 auto;align-items:start}
+.viewer{position:sticky;top:calc(var(--hdh) + 20px);height:min(64vh,560px);border-radius:28px;overflow:hidden;background:radial-gradient(70% 70% at 50% 45%,rgba(255,255,255,.14),rgba(10,14,20,.5));border:1px solid rgba(249,255,215,.2);backdrop-filter:blur(10px)}
+.viewer .cap{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;z-index:2;pointer-events:none}
+.layers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ly{text-align:left;font:inherit;color:var(--tx);cursor:pointer;padding:22px 20px;border-radius:22px;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);transition:transform .35s,box-shadow .35s}
+.ly:hover{transform:translateY(-4px)}.ly.on{box-shadow:0 0 0 2px var(--tx),0 20px 40px rgba(0,0,0,.3)}
+.ly i{font:normal 500 2.2rem/1 var(--disp);display:block;margin-bottom:8px;color:var(--c)}.ly b{color:var(--c)}.ly.on{box-shadow:0 0 0 2px var(--c),0 20px 40px rgba(0,0,0,.3)}
+.co{position:absolute;inset:0;z-index:2;pointer-events:none}.co svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.co .cl{position:absolute;max-width:44%;padding:7px 11px;border-radius:12px;background:rgba(8,12,18,.78);border:1px solid var(--c);color:var(--tx);font:500 .76rem/1.35 var(--sans);box-shadow:0 8px 20px rgba(0,0,0,.35);transform:translateY(-50%);animation:lbin .5s cubic-bezier(.2,.7,.2,1) both}
+.co .cl.r{text-align:right}@keyframes lbin{from{opacity:0}}
+.ly h3{font-size:1.02rem}.ly p{font-size:.88rem;font-weight:300;line-height:1.6}.ly b{font-weight:600}
+.ly:nth-child(1){--c:#5fd0c9;background:linear-gradient(150deg,rgba(26,163,168,.4),rgba(10,14,20,.5))}
+.ly:nth-child(2){--c:#ef8fb0;background:linear-gradient(150deg,rgba(194,87,122,.4),rgba(10,14,20,.5))}
+.ly:nth-child(3){--c:#f0c94a;background:linear-gradient(150deg,rgba(240,201,74,.4),rgba(10,14,20,.5))}
+.ly:nth-child(4){--c:#a99cff;background:linear-gradient(150deg,rgba(106,90,224,.4),rgba(10,14,20,.5))}
+.ly:nth-child(5){--c:#6fdc9c;background:linear-gradient(150deg,rgba(63,176,122,.4),rgba(10,14,20,.5))}
+.ly:nth-child(6){--c:#ff9f7f;background:linear-gradient(150deg,rgba(255,143,112,.4),rgba(10,14,20,.5))}
+.cnb{max-width:1200px;margin:22px auto 0;padding:20px 24px;border-radius:20px;background:linear-gradient(90deg,rgba(26,163,168,.16),rgba(106,90,224,.16),rgba(240,201,74,.14));border:1px solid rgba(255,255,255,.2);font-weight:300}
+.cnb b{font-weight:600}
+@media (max-width:900px){.cnw{grid-template-columns:1fr}.viewer{position:relative;top:0;height:46vh}.layers{grid-template-columns:1fr}}
+/* 5 · 17 Bộ phận: nền nâu trầm, đồng bộ các khung tối phía trên */
+.bp{background:#1c140d;color:#f3e9dc}
+.frame.bp::after{background:radial-gradient(80% 70% at 50% 40%,rgba(60,40,22,.25),rgba(12,8,5,.55))}
+.bp .aur{opacity:.8}.bp h2{color:#f6ecdf}.bp .sub{color:#cdbca6}
+.grp{max-width:1180px;margin:0 auto 30px}
+.grp h3{font:600 .74rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--c);margin:0 0 14px;display:flex;align-items:center;gap:14px}
+.grp h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--c),transparent)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tile{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;text-align:left;font:inherit;color:#f3e9dc;cursor:pointer;padding:16px 18px;border-radius:18px;background:rgba(255,236,214,.07);border:1px solid rgba(255,230,200,.16);box-shadow:0 10px 24px rgba(0,0,0,.25);backdrop-filter:blur(8px);transition:transform .35s,box-shadow .35s,background .35s}
+.tile:hover{transform:translateY(-4px);background:rgba(255,236,214,.13);box-shadow:0 18px 36px rgba(0,0,0,.35),0 0 0 1px var(--c)}
+.tile .n{grid-row:span 2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:500 1.2rem/1 var(--disp);color:#fff;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:0 6px 14px color-mix(in srgb,var(--c) 40%,transparent)}
+.tile h4{font:600 .95rem/1.3 var(--sans);margin:0;color:#f6ecdf}.tile p{font-size:.84rem;font-weight:300;line-height:1.5;margin:0;color:#cdbca6}
+.g1{--c:#3fb3a8}.g2{--c:#d9a24a}.g3{--c:#9a8cf0}.g4{--c:#e07a5f}
+.cost{max-width:1180px;margin:14px auto 0;border-radius:26px;overflow:hidden;background:rgba(255,236,214,.06);box-shadow:0 24px 50px rgba(0,0,0,.35);border:1px solid rgba(255,230,200,.16)}
+.cost .tot{display:flex;flex-wrap:wrap;gap:8px 30px;align-items:baseline;justify-content:space-between;padding:26px 30px;background:linear-gradient(110deg,#2c7f78,#6a5ab0 55%,#b85c44);color:#fff}
+.cost .tot span{font:600 .74rem var(--sans);letter-spacing:.22em;text-transform:uppercase;opacity:.9}.cost .tot b{font:500 clamp(1.9rem,3.6vw,2.7rem)/1 var(--disp)}
+.cost table{width:100%;border-collapse:collapse}
+.cost th{font:600 .7rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#bfae98;padding:14px 18px;text-align:right;border-bottom:1px solid rgba(255,230,200,.12)}.cost th.l{text-align:left}
+.cost td{padding:12px 18px;font-size:.88rem;color:#efe4d6;text-align:right;border-bottom:1px solid rgba(255,230,200,.08)}.cost td.l{text-align:left}
+.cost tr:hover td{background:rgba(255,236,214,.07)}
+.cost .it{display:flex;align-items:center;gap:12px}.cost .it i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--c)}
+.cost .bar{height:5px;border-radius:99px;background:rgba(255,230,200,.1);margin-top:6px;overflow:hidden}.cost .bar b{display:block;height:100%;background:var(--c);border-radius:99px}
+.cost .nt{padding:14px 30px 20px;font-size:.82rem;color:#bfae98;margin:0}
+.bp .tw{overflow-x:auto}
+@media (max-width:640px){.cost th,.cost td{padding:10px 10px}.cost .tot{padding:20px}}
+</style></head>
+<body data-page="sp">
+<main>
+<section class="p3full" id="top">
+  <div class="aur" data-aur="#0f4c6e,#1aa3a8,#0a2236,#5fd0c9,#2b5fa8" data-n="6"></div>
+  <div class="ttl"><p class="k">Prototype mô phỏng</p><h1>Cảm biến Giám sát Nước xả Chén dĩa</h1></div>
+  <div class="p3" id="p3"></div>
+  <button class="btn ptg" id="ptg">Bộ phận ☰</button>
+  <aside class="drawer" id="drw" aria-label="Danh sách bộ phận"></aside>
+  <div class="ui views" id="ui"><button data-v="all" class="on">Toàn cảnh</button><button data-v="box">Hộp điều khiển</button><button data-v="cage">Lồng đầu dò</button><button data-v="side">Nhìn ngang</button><button id="ex">Tách lớp</button></div>
+  <div class="ui cols" id="cols"><button data-c="graphite" class="on" style="background:#2b2e34" aria-label="Đen Graphite"></button><button data-c="pearl" style="background:#e9e5db" aria-label="Trắng Ngọc Trai"></button><button data-c="sage" style="background:#5e7a6a" aria-label="Xanh Sage"></button><span id="cn">Đen Graphite</span></div>
+  <div class="sim" aria-label="Mô phỏng nước bẩn dần">
+    <div class="r1" id="st1"><i></i><b id="dv">+0</b><small>ppm so với mẫu nền</small></div>
+    <input id="lv" type="range" min="0" max="40" step="0.5" value="0" aria-label="Mức bẩn của nước (ppm cao hơn mẫu nền)">
+    <div class="tk"><span style="left:0;transform:none">0</span><span style="left:53.75%">21,5 vàng</span><span style="left:76.75%">30,7 đỏ</span><span style="right:0;left:auto;transform:none">40</span></div>
+    <div class="st" id="st"></div></div>
+</section>
+
+<section class="frame hdsd"><div class="aur" data-aur="#0f5a4a,#2fbf8f,#0a2a24,#9be3c0,#1f6f7a"></div><div class="in">
+  <h2 class="rv">Hướng dẫn Sử dụng</h2><p class="sub rv">Sáu bước, mỗi ngày.</p>
+  <div class="gd rv" id="gd">
+    <div class="stage" id="gst" aria-label="Mô phỏng 3D từng bước sử dụng"></div>
+    <div class="bars" id="gbars"></div>
+    <div class="cap" id="gcap"><span class="no" id="gno">01</span><h3 id="gt"></h3><p id="gdsc"></p><span class="ppm" id="gppm" hidden><i></i><span></span></span></div>
+    <button class="nv p" id="gp" aria-label="Bước trước">&lt;</button><button class="nv n" id="gn" aria-label="Bước sau">&gt;</button>
+  </div>
+  <div class="gtabs rv" id="gtabs"></div>
+</div></section>
+
+<section class="frame nl"><div class="aur" data-aur="#2a2f7a,#5b6ae0,#140f3a,#a9b4ff,#6a3fb0"></div><div class="in">
+  <h2 class="rv">Nguyên lý Hoạt động</h2><p class="sub rv">Đo, xử lý, báo và minh bạch cho khách.</p>
+  <div class="flow rv">
+    <div class="fc"><div class="viz"><svg viewBox="0 0 240 150"><defs><linearGradient id="wa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fd6a4" stop-opacity=".35"/><stop offset="1" stop-color="#4fd6a4" stop-opacity=".08"/></linearGradient></defs>
+ <rect x="0" y="58" width="240" height="92" fill="url(#wa)"/><path d="M0 58 Q30 52 60 58 T120 58 T180 58 T240 58" fill="none" stroke="#4fd6a4" stroke-opacity=".6"/>
+ <g fill="#1d2a2a" stroke="#4fd6a4" stroke-width="1.5"><rect x="52" y="20" width="16" height="86" rx="6"/><rect x="112" y="14" width="18" height="74" rx="4"/><rect x="172" y="24" width="10" height="90" rx="5"/></g>
+ <g fill="#cfd3d9"><rect x="55" y="106" width="3" height="10"/><rect x="62" y="106" width="3" height="10"/></g><rect x="114" y="88" width="14" height="12" fill="none" stroke="#4fd6a4"/><line x1="114" y1="94" x2="128" y2="94" stroke="#ff6262" stroke-width="2" class="bl"/>
+ <g fill="#c9ffe6"><circle class="bub" cx="40" cy="140" r="2.4"/><circle class="bub" cx="88" cy="138" r="1.8" style="animation-delay:-.8s"/><circle class="bub" cx="150" cy="142" r="2.6" style="animation-delay:-1.6s"/><circle class="bub" cx="200" cy="140" r="2" style="animation-delay:-2.3s"/><circle class="bub" cx="100" cy="146" r="1.6" style="animation-delay:-1.2s"/></g>
+ <g font-size="10" fill="#e9fff5" text-anchor="middle" font-family="Be Vietnam Pro"><text x="60" y="14">TDS</text><text x="121" y="9">Độ đục</text><text x="177" y="18">Nhiệt</text></g></svg></div><span class="no">01</span><h3>Đo</h3><p>Cảm biến <b>TDS</b> đo chất tan (Nước rửa chén); Cảm biến <b>độ đục</b> đo chất lơ lửng (Dầu mỡ, vụn thức ăn); Cảm biến <b>nhiệt</b> quy số TDS về 25 °C.</p></div>
+    <div class="fc"><div class="viz"><svg viewBox="0 0 240 150"><g stroke="rgba(255,255,255,.12)"><line x1="20" y1="30" x2="220" y2="30"/><line x1="20" y1="75" x2="220" y2="75"/><line x1="20" y1="120" x2="220" y2="120"/></g>
+ <g fill="#a99cff"><circle class="jd" style="--j:6px;animation-delay:-0.00s" cx="30" cy="55" r="4"/><circle class="jd" style="--j:-6px;animation-delay:-0.27s" cx="50" cy="92" r="4"/><circle class="jd" style="--j:6px;animation-delay:-0.54s" cx="70" cy="88" r="4"/><circle class="jd" style="--j:-6px;animation-delay:-0.81s" cx="90" cy="84" r="4"/><circle class="jd" style="--j:6px;animation-delay:-1.08s" cx="110" cy="80" r="4"/><circle class="jd" style="--j:-6px;animation-delay:-1.35s" cx="130" cy="76" r="4"/><circle class="jd" style="--j:6px;animation-delay:-1.62s" cx="150" cy="72" r="4"/><circle class="jd" style="--j:-6px;animation-delay:-1.89s" cx="170" cy="68" r="4"/><circle class="jd" style="--j:6px;animation-delay:-2.16s" cx="190" cy="64" r="4"/><circle class="jd" style="--j:-6px;animation-delay:-2.43s" cx="210" cy="60" r="4"/></g>
+ <line x1="20" y1="75" x2="220" y2="75" stroke="#fff" stroke-width="2.4" stroke-dasharray="6 5"/><text x="220" y="68" text-anchor="end" font-size="11" fill="#fff" font-family="Be Vietnam Pro">Trung vị</text>
+ <g transform="translate(26 112)"><path d="M10 0a12 12 0 1 0 12 15a9 9 0 1 1-12-15z" fill="#d8d2ff" class="bl"/><text x="30" y="16" font-size="10" fill="#d8d2ff" font-family="Be Vietnam Pro">Ngủ giữa các lần đo</text></g></svg></div><span class="no">02</span><h3>Xử lý</h3><p>Mỗi phút ESP32 thức dậy, đo nhiều lần, lấy <b>trung vị</b> để lọc nhiễu rồi ngủ lại để tiết kiệm pin; So với <b>mẫu nền</b> lấy lúc vừa thay nước, vì nước máy mỗi nơi, mỗi ngày một khác (Nước máy trong thí nghiệm của nhóm ≈ 44–46 ppm).</p></div>
+    <div class="fc"><div class="viz"><svg viewBox="0 0 240 150"><defs><linearGradient id="gz" x1="0" x2="1"><stop offset=".5375" stop-color="#3ddc84"/><stop offset=".5375" stop-color="#ffcc3d"/><stop offset=".7675" stop-color="#ffcc3d"/><stop offset=".7675" stop-color="#ff5a4f"/></linearGradient></defs>
+ <rect x="30" y="58" width="180" height="12" rx="6" fill="url(#gz)"/><g font-size="10" fill="#fff4d6" text-anchor="middle" font-family="Be Vietnam Pro"><text x="30" y="88">0</text><text x="127" y="88">21,5</text><text x="168" y="88">30,7</text><text x="210" y="88">ppm</text></g>
+ <g class="ndl"><path d="M30 46 l-6 -10 h12z" fill="#fff"/><line x1="30" y1="48" x2="30" y2="74" stroke="#fff" stroke-width="2"/></g>
+ <g transform="translate(84 104)"><circle r="9" cx="0" fill="#3ddc84" class="bl"/><circle r="9" cx="36" fill="#ffcc3d" class="bl" style="animation-delay:-.8s"/><circle r="9" cx="72" fill="#ff5a4f" class="bl" style="animation-delay:-1.6s"/></g>
+ <text x="120" y="30" text-anchor="middle" font-size="10" fill="#fff4d6" font-family="Be Vietnam Pro">TDS cao hơn mẫu nền</text></svg></div><span class="no">03</span><h3>Báo</h3><p><b class="rd">Đỏ</b> khi TDS cao hơn nền ≥ <b>30,7 ppm</b>; <b class="y">Vàng</b> khi ≥ 21,5 ppm (70% ngưỡng đỏ, đặt theo thiết kế). Ngưỡng độ đục chưa chốt: Cần thí nghiệm có dầu mỡ, vụn thức ăn.</p></div>
+    <div class="fc"><div class="viz"><svg viewBox="0 0 240 150"><g transform="translate(46 30)" fill="none" stroke="#f49ac1" stroke-width="2.4" stroke-linecap="round"><path class="wv" d="M0 34a34 34 0 0 1 48 0"/><path class="wv" style="animation-delay:-.8s" d="M8 44a22 22 0 0 1 32 0"/><circle cx="24" cy="56" r="3" fill="#f49ac1"/></g>
+ <rect x="130" y="18" width="66" height="116" rx="12" fill="#1f1420" stroke="#f49ac1" stroke-width="2"/><rect x="142" y="38" width="42" height="42" fill="#fff"/>
+ <g fill="#1f1420"><rect x="145" y="41" width="12" height="12"/><rect x="169" y="41" width="12" height="12"/><rect x="145" y="65" width="12" height="12"/><rect x="161" y="57" width="5" height="5"/><rect x="169" y="69" width="5" height="5"/><rect x="176" y="62" width="5" height="5"/></g>
+ <rect x="142" y="88" width="42" height="8" rx="4" fill="#3ddc84"/><text x="163" y="112" text-anchor="middle" font-size="9" fill="#ffe0ef" font-family="Be Vietnam Pro">+12 ppm</text><line x1="112" y1="60" x2="124" y2="60" stroke="#f49ac1" stroke-dasharray="3 3"/></svg></div><span class="no">04</span><h3>Minh bạch</h3><p>Cứ 10 phút ESP32 gửi chỉ số một lần qua WiFi của quán; Khách quét <b>mã QR</b> tại bàn để xem nước xả của quán đang ở mức nào.</p></div>
+  </div>
+  <p class="base3 rv"><b>Cơ sở của mức 30,7 ppm:</b> Theo <b>TN-A</b>, cứ <b>1 ml</b> nước rửa chén trong 1 lít nước sẽ làm chỉ số tăng <b>61,4 ppm</b> (R² = 0,998). Kết hợp với dữ liệu từ <b>TN-C</b> rằng chén bắt đầu tồn dư chất tẩy ở mức <b>0,5 ml/L</b>, ta tính được ngưỡng giới hạn là <b>0,5 × 61,4 = 30,7 ppm</b>. Dựa trên <b>TN-B</b>, một thau nước 2 lít sẽ chạm ngưỡng này sau khoảng <b>131 chiếc chén</b>.</p>
+  <a class="btn solid tnbtn rv" href="hoat-dong.html?id=hop-4">Xem 3 TN →</a>
+</div></section>
+
+<section class="frame cn"><div class="aur" data-aur="#1aa3a8,#c2577a,#f0c94a,#6a5ae0,#3fb07a" data-n="9"></div><div class="in">
+  <h2 class="rv">Chống nước theo Từng lớp</h2><p class="sub rv">Chọn một lớp để xem bộ phận đó trên mô hình.</p>
+  <div class="cnw">
+    <div class="viewer rv" id="cv"><div class="co" id="co"><svg id="cosv"></svg></div><div class="cap" id="cvc">Hộp điều khiển IP65</div></div>
+    <div class="layers rv" id="lys">
+      <button class="ly on" data-k="box,button,usb,gland" data-t="Hộp điều khiển IP65"><i>01</i><h3>Điện tử nằm trong hộp IP65</h3><p>ESP32, 2 mạch tín hiệu, đèn, còi đều trong <b>hộp kín</b>; Đèn nhìn qua nắp nên <b>không khoan lỗ</b> cho đèn; <b>Gói hút ẩm</b> trong hộp.</p></button>
+      <button class="ly" data-k="box,button,clamp" data-t="Hộp, nút bấm và kẹp"><i>02</i><h3>Hộp ở ngoài thau, cao hơn miệng thau</h3><p>Hộp <b>không chạm nước</b>; Nút bấm chống nước <b>IP55</b> đặt ở <b>mặt bên</b>, không đặt mặt trên để nước không đọng.</p></button>
+      <button class="ly" data-k="gland,cable,box" data-t="Ốc PG7 và vòng nhỏ giọt"><i>03</i><h3>Dây vào từ đáy hộp, có vòng nhỏ giọt</h3><p>3 ốc siết cáp <b>PG7 chuẩn IP68</b> quay xuống dưới; Dây <b>võng xuống</b> trước khi vào ốc nên nước chảy theo dây nhỏ giọt ra ngoài.</p></button>
+      <button class="ly" data-k="tds,ds,turb" data-t="3 đầu dò"><i>04</i><h3>Chỉ đầu dò chống nước mới xuống nước</h3><p>Đầu dò <b>TDS</b> chống nước theo hãng (Nước ≤ 55 °C), <b>DS18B20 vỏ inox</b>; Phần trên cảm biến độ đục đặt <b>cao hơn vạch MAX</b> và bịt thêm <b>keo AB + ống co nhiệt</b>.</p></button>
+      <button class="ly" data-k="battery,usb" data-t="Pin 18650 và cổng USB-C"><i>05</i><h3>Chạy pin, không có dây điện gần nước</h3><p><b>Pin 18650</b> nằm trong hộp kín; Cổng sạc <b>USB-C</b> ở đáy hộp, quay xuống, có <b>nắp cao su</b>; Chỉ sạc khi đã tháo thiết bị ra và lau khô.</p></button>
+      <button class="ly" data-k="cage,tds,ds,turb" data-t="Lồng bảo vệ đầu dò"><i>06</i><h3>Lồng bảo vệ đầu dò</h3><p>Ống nhựa có lỗ: Chén <b>không va trúng</b> đầu dò; Nước vẫn qua lỗ; <b>Che bớt ánh sáng</b> ngoài cho cảm biến độ đục; <b>Cách đáy</b> thau để vụn thức ăn không phủ đầu dò.</p></button>
+    </div>
+  </div>
+  <p class="cnb rv"><b>Cơ sở chống nước:</b> Vỏ hộp, ốc siết cáp PG7, nút bấm, đầu dò TDS và cảm biến DS18B20 là linh kiện thương mại, có cấp bảo vệ công bố theo thông số nhà sản xuất; Riêng đầu cảm biến độ đục được gia cố hai lớp bằng keo AB và ống co nhiệt, đồng thời đặt cao hơn vạch mực nước tối đa nên không ngập khi dùng.</p>
+</div></section>
+
+<section class="frame bp"><div class="aur" data-aur="#6b4424,#a0672f,#2a1a0e,#c9935a,#5a2f22" data-n="7"></div><div class="in">
+  <h2 class="rv">17 Bộ phận trên Mô hình</h2><p class="sub rv">Chọn một bộ phận để xem cận cảnh trên mô hình.</p>
+  <div id="grps"></div>
+  <div class="cost rv" id="cost"></div>
+</div></section>
+</main>
+<script src="assets/data.js"></script><script src="assets/site.js"></script>
+<script type="module">
+import { init, PARTS } from './assets/product3d.js';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const api = init($('#p3'), { onPick: p => pick(p) });
+const GR = [['Hộp điều khiển', [1, 2, 3, 4, 14, 15, 5, 6]], ['Lắp lên thau', [7, 8, 9]], ['Đầu dò trong nước', [10, 11, 12, 13]], ['Nguồn điện', [16, 17]]];
+const P = n => PARTS.find(p => p.n === n);
+// ngăn kéo bộ phận: thông tin hiện ngay dưới tên, không che sản phẩm
+$('#drw').innerHTML = GR.map(([g, ns]) => `<h4>${g}</h4>` + ns.map(n => { const p = P(n); return `<div class="it" data-n="${n}"><button><i>${n}</i>${p.ten}</button><div class="inf"><p><b>Vị trí:</b> ${p.vt}</p><p><b>Công dụng:</b> ${p.cn}</p><p><b>Chống nước:</b> ${p.nc}</p></div></div>`; }).join('')).join('');
+const top = $('#top');
+function pick(p) { top.classList.add('open'); $$('#drw .it').forEach(x => x.classList.toggle('on', +x.dataset.n === p.n)); api.focus(p); $(`#drw .it[data-n="${p.n}"]`).scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+$$('#drw .it>button').forEach(b => b.onclick = () => { const it = b.parentElement; if (it.classList.contains('on')) { it.classList.remove('on'); return; } pick(P(+it.dataset.n)); });
+$('#ptg').onclick = () => top.classList.toggle('open');
+$$('#ui [data-v]').forEach(b => b.onclick = () => { $$('#drw .it').forEach(x => x.classList.remove('on')); $$('#ui [data-v]').forEach(x => x.classList.remove('on')); b.classList.add('on'); api.view(b.dataset.v); });
+let ex = false; $('#ex').onclick = e => { ex = !ex; e.currentTarget.classList.toggle('on', ex); api.explode(ex); };
+const CN = { graphite: 'Đen Graphite', pearl: 'Trắng Ngọc Trai', sage: 'Xanh Sage' };
+let color = 'graphite';
+$$('#cols [data-c]').forEach(b => b.onclick = () => { color = b.dataset.c; $$('#cols [data-c]').forEach(x => x.classList.toggle('on', x === b)); $('#cn').textContent = CN[color]; api.setColor(color); mini && mini.setColor(color); });
+const lv = $('#lv'), ST = [['#ff5a4f', 'Đèn đỏ + còi: Thay nước.'], ['#ffcc3d', 'Đèn vàng: Sắp tới ngưỡng.'], ['#3ddc84', 'Đèn xanh: Nước còn sạch.']];
+lv.oninput = () => { const x = +lv.value, s = api.setLevel(x); $('#dv').textContent = '+' + x.toLocaleString('vi-VN', { minimumFractionDigits: 1 }); $('#st1').style.color = ST[s][0]; $('#dv').style.color = 'var(--tx)'; $('#st').textContent = ST[s][1]; };
+lv.oninput();
+// chống nước: xem riêng từng lớp, tự xoay
+let mini = null; const cv = $('#cv'), co = $('#co'), cosv = $('#cosv');
+const CO = [
+  [[[33.6, 29.8, 0], 'Hộp ABS kín IP65'], [[36.2, 26.9, 3.4], 'Đèn sáng qua nắp, không khoan lỗ'], [[33, 23.6, -3.4], 'Gói hút ẩm trong hộp']],
+  [[[33.6, 26.6, 5.7], 'Nút IP55 ở mặt bên'], [[28.7, 21.2, 0], 'Kẹp giữ hộp ngoài thau'], [[33.6, 29.8, -4], 'Hộp cao hơn miệng thau, không chạm nước']],
+  [[[33.6, 22.2, -1.2], '3 ốc PG7 chuẩn IP68 quay xuống'], [[32.6, 19.4, 0], 'Vòng nhỏ giọt: Nước rơi ở điểm thấp nhất'], [[31.2, 25, -4.8], 'Dây vào từ đáy hộp']],
+  [[[22.1, 7, 1], 'TDS: Đầu dò chống nước (≤ 55 °C)'], [[22.4, 9.5, -1.5], 'DS18B20 vỏ inox'], [[24.6, 18.4, -.6], 'Keo AB + ống co nhiệt'], [[24.6, 14.2, -.6], 'Phần trên cao hơn vạch MAX']],
+  [[[33.6, 24.4, -1], 'Pin 18650 trong hộp kín'], [[33.6, 21.9, 3.6], 'USB-C quay xuống, có nắp cao su']],
+  [[[26.7, 10, 0], 'Lỗ cho nước đi qua'], [[23.7, 3.2, 0], 'Cách đáy thau ≈ 3 cm'], [[23.7, 21.3, 0], 'Thân ống che bớt ánh sáng ngoài']]];
+let coK = 0, coEl = [];
+const coSet = k => { coK = k; co.style.setProperty('--c', getComputedStyle($$('#lys .ly')[k]).getPropertyValue('--c')); co.querySelectorAll(".cl").forEach(e => e.remove()); coEl = CO[k].map(([, t]) => { const d = document.createElement('div'); d.className = "cl"; d.textContent = t; co.appendChild(d); return d; }); };
+const coDraw = () => {
+  if (!mini) return; const W = cv.clientWidth, H = cv.clientHeight, c = co.style.getPropertyValue('--c');
+  const pts = CO[coK].map(([p], i) => ({ i, ...mini.project(p) })), L = pts.filter(q => q.x < W / 2).sort((a, b) => a.y - b.y), R = pts.filter(q => q.x >= W / 2).sort((a, b) => a.y - b.y);
+  let svg = '';
+  [[L, 0], [R, 1]].forEach(([arr, r]) => { let last = -1e9; arr.forEach(q => { const el = coEl[q.i]; let y = Math.max(q.y, last + el.offsetHeight + 10, 30); y = Math.min(y, H - 50); last = y;
+    el.classList.toggle('r', !!r); el.style.left = r ? 'auto' : '14px'; el.style.right = r ? '14px' : 'auto'; el.style.top = y + 'px';
+    const ex = r ? W - 14 - el.offsetWidth : 14 + el.offsetWidth, mx = ex + (r ? -18 : 18);
+    svg += `<path d="M${ex} ${y} H${mx} L${q.x} ${q.y}" fill="none" stroke="${c}" stroke-width="1.4"/><circle cx="${q.x}" cy="${q.y}" r="7" fill="${c}" opacity=".25"/><circle cx="${q.x}" cy="${q.y}" r="3.2" fill="${c}"/>`; }); });
+  cosv.innerHTML = svg; };
+coSet(0);
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !mini) { mini = init(cv, { autoRotate: true, noZoom: true, only: $('#lys .ly.on').dataset.k.split(','), color, onFrame: coDraw }); mini.ctr.autoRotateSpeed = .45; o.disconnect(); } }, { rootMargin: '200px' }).observe(cv);
+$$('#lys .ly').forEach((b, k) => b.onclick = () => { $$('#lys .ly').forEach(x => x.classList.toggle('on', x === b)); $('#cvc').textContent = b.dataset.t; coSet(k); mini && mini.isolate(b.dataset.k.split(',')); });
+// bộ phận
+$('#grps').innerHTML = GR.map(([g, ns], gi) => `<div class="grp rv g${gi + 1}"><h3>${g}</h3><div class="tiles">${ns.map(n => { const p = P(n); return `<button class="tile" data-n="${n}"><span class="n">${n}</span><h4>${p.ten}</h4><p>${p.tom}</p></button>`; }).join('')}</div></div>`).join('');
+const BG = [['Cảm biến độ đục SEN0189 (Hoặc bản tương thích)', 156180, 297000, 3], ['Cảm biến TDS SEN0244', 351000, 400000, 3], ['Cảm biến nhiệt DS18B20 vỏ inox', 35000, 40000, 3], ['ESP32 DevKit', 143640, 143640, 1], ['3 LED, còi, 2 nút IP55', 22700, 27000, 1], ['Hộp IP65 + 4 ốc PG7', 48792, 48792, 1], ['Điện trở, board hàn, dây nối', 40000, 58700, 1], ['Pin 18650, khay pin, mạch sạc USB-C, mạch tăng áp 5 V, cổng USB-C có nắp', 82400, 88756, 4], ['Keo AB, ống co nhiệt', 31384, 56384, 3], ['Kẹp chữ C', 50000, 51000, 2]];
+const d = v => v.toLocaleString('vi-VN'), lo = BG.reduce((s, x) => s + x[1], 0), hi = BG.reduce((s, x) => s + x[2], 0);
+$('#cost').innerHTML = `<div class="tot"><span>Dự toán 1 bộ chạy pin</span><b>${d(lo)} – ${d(hi)} đ</b></div><div class="tw"><table><tr><th class="l">Hạng mục</th><th>Thấp nhất (đ)</th><th>Cao nhất (đ)</th></tr>${BG.map(r => `<tr class="g${r[3]}"><td class="l"><div class="it"><i></i><div style="flex:1">${r[0]}<div class="bar"><b style="width:${(r[2] / hi * 100).toFixed(1)}%"></b></div></div></div></td><td>${d(r[1])}</td><td>${d(r[2])}</td></tr>`).join('')}</table></div><p class="nt">Giá niêm yết trên web của Thế Giới IC, hshop, IC Đây Rồi, Tiki (Xem ngày 11/11 và 27/11/2026); Chưa gồm phí giao hàng và đoạn ống PVC làm lồng; Gói hút ẩm tận dụng loại có sẵn; Màu theo nhóm bộ phận, thanh là phần trăm trên tổng giá cao nhất.</p>`;
+$$('.tile').forEach(t => t.onclick = () => { scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => pick(P(+t.dataset.n)), 450); });
+// Hướng dẫn Sử dụng: trình chiếu 3D
+import('./assets/guide3d.js').then(({ guide, STEPS }) => {
+  const SC = ['#d8f3e4', '#b3e6d2', '#86d3c0', '#57b6a9', '#2f8f8c', '#1d6470'], gd = $('#gd'), cap = $('#gcap');
+  $('#gbars').innerHTML = STEPS.map(() => '<i><b></b></i>').join('');
+  $('#gtabs').innerHTML = STEPS.map((x, i) => `<button style="background:${SC[i]};color:${i < 3 ? '#0d2a22' : '#f2fff8'}"><b>${String(i + 1).padStart(2, '0')}</b>${x.t}</button>`).join('');
+  let g = null, hov = false;
+  const show = i => { gd.style.setProperty('--sc', SC[i]); $('#gno').textContent = String(i + 1).padStart(2, '0'); $('#gt').textContent = STEPS[i].t; $('#gdsc').innerHTML = STEPS[i].d;
+    cap.classList.remove('sw'); void cap.offsetWidth; cap.classList.add('sw'); $$('#gtabs button').forEach((b, k) => b.classList.toggle('on', k === i)); $('#gppm').hidden = i !== 3; };
+  const tick = (s, u, lv) => { $$('#gbars b').forEach((b, k) => b.style.width = (k < s ? 100 : k === s ? u * 100 : 0) + '%');
+    if (s === 3) { const c = lv >= 30.7 ? '#ff5a4f' : lv >= 21.5 ? '#ffcc3d' : '#3ddc84'; $('#gppm').style.color = c; $('#gppm span').textContent = '+' + lv.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' ppm so với mẫu nền'; $('#gppm span').style.color = 'var(--tx)'; }
+    if (u >= 1 && !hov) g.go(s + 1); };
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { g = guide($('#gst'), { dur: 7500, onStep: show, onTick: tick }); g.go(0); o.disconnect(); } }, { rootMargin: '200px' }).observe(gd);
+  $('#gp').onclick = () => g && g.go(g.step - 1); $('#gn').onclick = () => g && g.go(g.step + 1);
+  $$('#gtabs button').forEach((b, k) => b.onclick = () => g && g.go(k));
+  gd.onmouseenter = () => hov = true; gd.onmouseleave = () => hov = false;
+});
+reveal();
+</script>
+</body></html>
